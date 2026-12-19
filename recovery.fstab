@@ -1,0 +1,18 @@
+/bootloader     emmc     /dev/block/bootloader     flags=display="Bootloader"
+/logo           emmc     /dev/block/logo           flags=display="Logo"
+/vbmeta         emmc     /dev/block/vbmeta         flags=display="VBMeta";flashimg=1
+/dtbo           emmc     /dev/block/dtbo           flags=display="DTBO";backup=1;flashimg=1
+/recovery       emmc     /dev/block/recovery       flags=display="Recovery";backup=1;flashimg=1
+/boot           emmc     /dev/block/boot           flags=display="Boot";backup=1;flashimg=1
+/misc           emmc     /dev/block/misc           flags=display="Misc"
+system          /system  ext4     ro,barrier=1     wait,logical,first_stage_mount
+vendor          /vendor  ext4     ro,barrier=1     wait,logical,first_stage_mount
+product         /product ext4     ro,barrier=1     wait,logical,first_stage_mount
+odm             /odm     ext4     ro,barrier=1     wait,logical,first_stage_mount
+/oem            ext4     /dev/block/oem            flags=display="OEM"
+/param          ext4     /dev/block/param          flags=display="Param"
+/metadata       ext4     /dev/block/metadata       flags=display="Metadata"
+/tee            ext4     /dev/block/tee            flags=display="TEE"
+/cache          ext4     /dev/block/cache          flags=display="Cache"
+/data           ext4     /dev/block/data           flags=display="Data";fileencryption=aes-256-xts
+/udisk          auto     /dev/block/sda1           flags=display="USB-OTG";storage;wipeingui;removable
