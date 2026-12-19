@@ -24,7 +24,7 @@ jobs:
           git config --global user.email "builder@github.com"
           git config --global user.name "TWRP Builder"
           MANIFEST_REPO="minimal-manifest-twrp/platform_manifest_twrp_omni"
-          repo init --depth=1 -u "https://github.com/${MANIFEST_REPO}.git" -b twrp-10.0
+          repo init --depth=1 -u "https://github.com/${MANIFEST_REPO}.git" -b twrp-10.0-deprecated
           repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
 
       - name: Copy Device Tree
@@ -45,3 +45,4 @@ jobs:
         with:
           name: twrp-aquaman-recovery
           path: ${{ github.workspace }}/twrp/out/target/product/aquaman/recovery.img
+  
