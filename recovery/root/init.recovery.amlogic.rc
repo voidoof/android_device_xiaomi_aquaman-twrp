@@ -341,3 +341,6 @@ on property:sys.usb.typec.power_role=source
 on property:sys.usb.typec.power_role=sink
     write /sys/class/dual_role_usb/otg_default/power_role ${sys.usb.typec.power_role}
     setprop sys.usb.typec.state ${sys.usb.typec.power_role}
+
+on boot
+    exec_background root root -- /system/bin/sh -c "sleep 3; echo 1 > /sys/class/graphics/fb1/blank; echo 1080p60hz > /sys/class/display/mode; echo '0 0 1279 719' > /sys/class/graphics/fb0/free_scale_axis; echo '0 0 1919 1079' > /sys/class/graphics/fb0/window_axis; echo 0x10001 > /sys/class/graphics/fb0/free_scale; echo 0 > /sys/class/graphics/fb0/blank"
