@@ -14,5 +14,5 @@ odm             /odm     ext4     ro,barrier=1     wait,logical,first_stage_moun
 /metadata       ext4     /dev/block/metadata       flags=display="Metadata"
 /tee            ext4     /dev/block/tee            flags=display="TEE"
 /cache          ext4     /dev/block/cache          flags=display="Cache"
-/data           ext4     /dev/block/data           flags=display="Data";fileencryption=aes-256-xts
+/data           ext4     /dev/block/data           flags=display="Data";fileencryption=aes-256-xts:aes-256-cts
 /udisk          auto     /dev/block/sda1           flags=display="USB-OTG";storage;wipeingui;removable
